@@ -1027,16 +1027,35 @@
                 </div>
 
                 <!-- Langkah 3: Konfigurasi Firebase Mandiri untuk Vercel -->
-                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="text-xs font-bold text-slate-800">3. Konfigurasi Firebase Project (Untuk Hosting Vercel Permanen)</div>
-                        <span class="text-[11px] text-slate-400">Mendukung format JS &amp; JSON</span>
+                        <span class="text-[11px] text-slate-400">API Key langsung / Kode Config</span>
                     </div>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Jika Anda meng-hosting aplikasi di Vercel secara mandiri, tempelkan <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> dari Firebase Console (Authentication Anonymous &amp; Firestore aktif), lalu klik <strong>Hubungkan &amp; Download index.html</strong>:
+                        Masukkan <strong>Web API Key</strong> &amp; <strong>Project ID</strong> secara langsung, <em>atau</em> tempel seluruh kode <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> dari Firebase Console (pastikan <strong>Authentication → Anonymous</strong> &amp; <strong>Firestore</strong> aktif):
                     </p>
-                    <textarea id="inpCustomFirebaseConfig" rows="4" placeholder='Tempel firebaseConfig di sini, contoh:&#10;{&#10;  apiKey: "AIzaSy...",&#10;  authDomain: "project-anda.firebaseapp.com",&#10;  projectId: "project-anda"&#10;}' class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500"></textarea>
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+
+                    <!-- Input Cepat API Key & Project ID -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="inpDirectApiKey" class="block text-[11px] font-bold text-slate-700 mb-1">Web API Key Firebase</label>
+                            <input id="inpDirectApiKey" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="inpDirectProjectId" class="block text-[11px] font-bold text-slate-700 mb-1">Project ID Firebase</label>
+                            <input id="inpDirectProjectId" type="text" placeholder="contoh: nilai-ujian-smp" class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inpCustomFirebaseConfig" class="block text-[11px] font-bold text-slate-700 mb-1">Atau Tempel Kode <code class="bg-slate-100 px-1 rounded">firebaseConfig</code> Lengkap dari Firebase Console:</label>
+                        <textarea id="inpCustomFirebaseConfig" rows="4" placeholder='Tempel seluruh kode dari Firebase Console di sini, contoh:&#10;const firebaseConfig = {&#10;  apiKey: "AIzaSy...",&#10;  authDomain: "project-anda.firebaseapp.com",&#10;  projectId: "project-anda"&#10;};' class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+                    </div>
+
+                    <div id="firebaseSetupFeedback" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <div class="flex items-center gap-2">
                             <label class="text-xs font-semibold text-slate-600">Kode Sekolah / App ID:</label>
                             <input id="inpCustomAppId" type="text" placeholder="smp-ujian-2026" class="px-2.5 py-1.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg w-44">
@@ -1275,36 +1294,58 @@
             }
 
             // =========================================================================
-            // PARSER KONFIGURASI FIREBASE (MENDUKUNG JS OBJECT & JSON)
+            // PARSER KONFIGURASI FIREBASE (MENDUKUNG API KEY, JS OBJECT, & FULL SDK)
             // =========================================================================
+            function extractFirebaseField(rawText, fieldName) {
+                const regex = new RegExp(`["']?${fieldName}["']?\\s*[:=]\\s*["']([^"'\\s,;]+)["']`, 'i');
+                const match = rawText.match(regex);
+                return match ? match[1].trim() : '';
+            }
+
             function parseFirebaseConfigFlexible(rawInput) {
                 if (!rawInput || typeof rawInput !== 'string') return null;
-                let cleaned = rawInput.trim();
+                const cleaned = rawInput.trim();
                 if (!cleaned) return null;
 
-                // Ekstrak blok {...} jika user menempelkan kode lengkap "const firebaseConfig = { ... };"
-                const firstBrace = cleaned.indexOf('{');
-                const lastBrace = cleaned.lastIndexOf('}');
-                if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-                    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+                // 1. Ekstraksi langsung setiap properti Firebase (aman meskipun kode diawali "import { initializeApp }")
+                const apiKey = extractFirebaseField(cleaned, 'apiKey');
+                const projectId = extractFirebaseField(cleaned, 'projectId');
+                const authDomain = extractFirebaseField(cleaned, 'authDomain');
+                const storageBucket = extractFirebaseField(cleaned, 'storageBucket');
+                const messagingSenderId = extractFirebaseField(cleaned, 'messagingSenderId');
+                const appId = extractFirebaseField(cleaned, 'appId');
+                const databaseURL = extractFirebaseField(cleaned, 'databaseURL');
+
+                if (apiKey && projectId) {
+                    const cfg = {
+                        apiKey,
+                        authDomain: authDomain || `${projectId}.firebaseapp.com`,
+                        projectId
+                    };
+                    if (storageBucket) cfg.storageBucket = storageBucket;
+                    if (messagingSenderId) cfg.messagingSenderId = messagingSenderId;
+                    if (appId) cfg.appId = appId;
+                    if (databaseURL) cfg.databaseURL = databaseURL;
+                    return cfg;
                 }
 
-                // 1. Coba parse sebagai JSON murni terlebih dahulu
+                // 2. Fallback: parse blok object literal jika format JSON murni
+                const objMatch = cleaned.match(/firebaseConfig\s*=\s*(\{[\s\S]*?\})/i);
+                const candidate = objMatch ? objMatch[1] : cleaned;
                 try {
-                    const parsed = JSON.parse(cleaned);
-                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-                } catch (e) {}
-
-                // 2. Konversi format JS object literal (key tanpa tanda kutip & trailing comma) ke JSON
-                try {
-                    const jsonLike = cleaned
+                    const jsonLike = candidate
                         .replace(/\/\/.*$/gm, '')
                         .replace(/\/\*[\s\S]*?\*\//g, '')
                         .replace(/([{,]\s*)([a-zA-Z0-9_$]+)\s*:/g, '$1"$2":')
                         .replace(/'([^'\\]*(\\.[^'\\]*)*)'/g, '"$1"')
                         .replace(/,\s*([}\]])/g, '$1');
                     const parsedJs = JSON.parse(jsonLike);
-                    if (parsedJs && parsedJs.apiKey && parsedJs.projectId) return parsedJs;
+                    if (parsedJs && parsedJs.apiKey && parsedJs.projectId) {
+                        if (!parsedJs.authDomain) {
+                            parsedJs.authDomain = `${parsedJs.projectId}.firebaseapp.com`;
+                        }
+                        return parsedJs;
+                    }
                 } catch (e) {}
 
                 return null;
@@ -1608,13 +1649,30 @@
                     }, (err) => {
                         console.error('Error listener students cloud:', err);
                         isInitialCloudSyncPending = false;
-                        updateCloudStatusUI('offline', 'Gagal Sinkron Firestore');
+                        const permMsg = err && err.code === 'permission-denied'
+                            ? 'Firestore Rules Terkunci (Izinkan Read/Write)'
+                            : `Gagal Sinkron Firestore (${err?.code || 'Error'})`;
+                        updateCloudStatusUI('offline', permMsg);
                     });
 
                 } catch (err) {
                     console.error('Gagal menginisialisasi koneksi cloud:', err);
                     isInitialCloudSyncPending = false;
-                    updateCloudStatusUI('offline', 'Konfigurasi Tidak Valid');
+                    let friendlyReason = 'Konfigurasi Tidak Valid';
+                    const errCode = String(err?.code || '');
+                    const errMsg = String(err?.message || '');
+
+                    if (errCode === 'auth/operation-not-allowed' || errCode === 'auth/configuration-not-found') {
+                        friendlyReason = 'Aktifkan Sign-in Anonymous di Firebase Authentication';
+                    } else if (errCode === 'auth/api-key-not-valid' || errMsg.includes('api-key-not-valid')) {
+                        friendlyReason = 'API Key ditolak Firebase (periksa karakter apiKey)';
+                    } else if (errCode === 'auth/invalid-api-key') {
+                        friendlyReason = 'Format API Key tidak sesuai standar Firebase';
+                    } else if (errCode) {
+                        friendlyReason = `Error Firebase: ${errCode}`;
+                    }
+
+                    updateCloudStatusUI('offline', friendlyReason);
                     refreshShareLinks();
                 }
             }
@@ -3398,10 +3456,41 @@
             // =========================================================================
             // MODAL ONLINE REAL-TIME & DEPLOY VERCEL
             // =========================================================================
+            function showFirebaseSetupFeedback(message, isSuccess = false) {
+                const box = document.getElementById('firebaseSetupFeedback');
+                if (!box) return;
+                box.textContent = message;
+                box.className = isSuccess
+                    ? 'p-3 rounded-xl text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'p-3 rounded-xl text-xs font-medium border bg-rose-50 border-rose-200 text-rose-700';
+                box.classList.remove('hidden');
+            }
+
             document.getElementById('btnOpenShareModal').addEventListener('click', function () {
                 refreshShareLinks();
                 document.getElementById('inpCustomAppId').value = activeAppId || '';
+                if (activeRuntimeFirebaseConfig) {
+                    document.getElementById('inpDirectApiKey').value = activeRuntimeFirebaseConfig.apiKey || '';
+                    document.getElementById('inpDirectProjectId').value = activeRuntimeFirebaseConfig.projectId || '';
+                }
                 document.getElementById('shareVercelModal').classList.remove('hidden');
+            });
+
+            // Auto-deteksi jika user menempelkan kode firebaseConfig atau API Key mentah ke textarea
+            document.getElementById('inpCustomFirebaseConfig').addEventListener('input', function () {
+                const val = this.value.trim();
+                if (!val) return;
+                if (/^AIza[0-9A-Za-z_-]{20,}$/.test(val)) {
+                    document.getElementById('inpDirectApiKey').value = val;
+                    this.value = '';
+                    showFirebaseSetupFeedback('API Key terdeteksi! Silakan lengkapi kolom Project ID Firebase di atas, lalu klik Hubungkan.', false);
+                    return;
+                }
+                const parsed = parseFirebaseConfigFlexible(val);
+                if (parsed) {
+                    document.getElementById('inpDirectApiKey').value = parsed.apiKey || '';
+                    document.getElementById('inpDirectProjectId').value = parsed.projectId || '';
+                }
             });
 
             function closeShareModal() {
@@ -3422,19 +3511,42 @@
             });
 
             document.getElementById('btnApplyCustomFirebase').addEventListener('click', async function () {
+                const directApiKey = (document.getElementById('inpDirectApiKey').value || '').trim().replace(/^["']|["']$/g, '');
+                const directProjectId = (document.getElementById('inpDirectProjectId').value || '').trim().replace(/^["']|["']$/g, '');
                 const rawCfg = document.getElementById('inpCustomFirebaseConfig').value.trim();
                 const customAppId = (document.getElementById('inpCustomAppId').value || '').trim() || activeAppId || 'smp-ujian-2026';
 
-                if (!rawCfg) {
-                    showToast('Tempelkan konfigurasi Firebase (firebaseConfig) terlebih dahulu.', 'error');
+                let parsed = null;
+
+                if (rawCfg && !/^AIza[0-9A-Za-z_-]{20,}$/.test(rawCfg)) {
+                    parsed = parseFirebaseConfigFlexible(rawCfg);
+                }
+
+                if (!parsed && directApiKey && directProjectId) {
+                    parsed = {
+                        apiKey: directApiKey,
+                        authDomain: `${directProjectId}.firebaseapp.com`,
+                        projectId: directProjectId
+                    };
+                } else if (parsed && directApiKey) {
+                    parsed.apiKey = directApiKey;
+                    if (directProjectId) {
+                        parsed.projectId = directProjectId;
+                        parsed.authDomain = parsed.authDomain || `${directProjectId}.firebaseapp.com`;
+                    }
+                }
+
+                if (!parsed || !parsed.apiKey || !parsed.projectId) {
+                    const msg = directApiKey && !directProjectId
+                        ? 'Web API Key sudah terisi. Lengkapi kolom "Project ID Firebase" (contoh: nama-project-anda) agar terhubung.'
+                        : 'Isi "Web API Key Firebase" dan "Project ID Firebase", atau tempel seluruh blok firebaseConfig dari Firebase Console.';
+                    showFirebaseSetupFeedback(msg, false);
+                    showToast(msg, 'error');
                     return;
                 }
 
-                const parsed = parseFirebaseConfigFlexible(rawCfg);
-                if (!parsed || !parsed.apiKey || !parsed.projectId) {
-                    showToast('Format konfigurasi tidak valid. Pastikan berisi apiKey dan projectId.', 'error');
-                    return;
-                }
+                document.getElementById('inpDirectApiKey').value = parsed.apiKey;
+                document.getElementById('inpDirectProjectId').value = parsed.projectId;
 
                 const existingLocalStudents = [...studentsData];
                 await initCloudSync({
@@ -3443,12 +3555,20 @@
                     isCustom: true
                 });
 
-                if (isCloudConnected && isTeacherAuthenticated) {
-                    await syncMetaConfigToCloud();
-                    if (existingLocalStudents.length > 0) {
-                        await syncMultipleStudentsToCloud(existingLocalStudents);
+                if (isCloudConnected) {
+                    if (isTeacherAuthenticated) {
+                        await syncMetaConfigToCloud();
+                        if (existingLocalStudents.length > 0) {
+                            await syncMultipleStudentsToCloud(existingLocalStudents);
+                        }
                     }
+                    const okMsg = 'Berhasil terhubung ke Firebase secara real-time! Sekarang klik "Download index.html" untuk di-upload ke Vercel.';
+                    showFirebaseSetupFeedback(okMsg, true);
                     showToast('Firebase terhubung! Klik "Download index.html" untuk upload ke Vercel.');
+                } else {
+                    const statusDesc = document.getElementById('modalCloudStatusDesc')?.textContent || 'Gagal terhubung ke Firebase.';
+                    showFirebaseSetupFeedback(`Koneksi gagal: ${statusDesc}`, false);
+                    showToast(statusDesc, 'error');
                 }
             });
 
