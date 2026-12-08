@@ -167,7 +167,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                     </svg>
-                    Online / Vercel
+                    Online & Vercel (Auto-Sync)
                 </button>
                 <button id="btnClearAllData" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition" title="Hapus seluruh data siswa pada mapel & ujian aktif">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -400,7 +400,16 @@
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                     </svg>
-                    <span>Sedang menyinkronkan data nilai online dari server...</span>
+                    <span>Sedang memuat data nilai online terbaru dari server...</span>
+                </div>
+
+                <!-- Indikator Koneksi Database Online pada Portal Siswa -->
+                <div id="studentOnlineReadyBanner" class="hidden p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Terhubung ke Database Nilai Online
+                    </span>
+                    <span id="studentOnlineRecordCount" class="font-bold text-emerald-700">0 data tersedia</span>
                 </div>
 
                 <!-- 1. Input Nama Lengkap -->
@@ -1056,8 +1065,8 @@
         <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-in">
             <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Akses Nilai Online & Hosting Vercel</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Bagikan tautan Portal Siswa agar nilai dapat diakses secara online dari perangkat siswa.</p>
+                    <h3 class="text-lg font-bold text-slate-900">Akses Nilai Online Lintas Perangkat (Vercel)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Data nilai tersimpan di Cloud Database sehingga otomatis tampil di HP siswa maupun perangkat guru lain tanpa input ulang.</p>
                 </div>
                 <button id="btnCloseShareVercelModal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1078,51 +1087,75 @@
                     </span>
                 </div>
 
-                <!-- Tautan Portal Siswa -->
-                <div class="space-y-2">
-                    <label for="shareStudentUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Tautan Langsung Portal Siswa (Salin & Bagikan ke Siswa)
-                    </label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input id="shareStudentUrlInput" type="text" readonly class="flex-1 px-3.5 py-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl text-slate-700 focus:outline-none">
-                        <button id="btnCopyStudentUrl" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm whitespace-nowrap">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                <!-- Langkah Utama: Download index.html Siap Vercel (Auto-Sync) -->
+                <div class="p-4 rounded-2xl border-2 border-violet-200 bg-violet-50/60 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-violet-600 text-white mb-1">Direkomendasikan untuk Vercel</span>
+                            <h4 class="text-sm font-bold text-slate-900">1. Unduh File <code class="bg-white px-1.5 py-0.5 rounded border border-violet-200 text-violet-700">index.html</code> Siap Upload Vercel</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                File yang diunduh sudah tertanam koneksi database online aktif secara otomatis. Setelah diunggah ke Vercel, siswa dan guru cukup membuka link Vercel dari perangkat mana pun tanpa perlu mengatur ulang atau menginput data lagi.
+                            </p>
+                        </div>
+                        <button id="btnDownloadVercelHtml" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            Salin Link Siswa
+                            Download index.html
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-500">
-                        Siswa yang membuka tautan di atas akan langsung diarahkan ke halaman <strong>Portal Siswa (Cek Nilai)</strong> tanpa dapat melihat Dashboard Guru.
-                    </p>
                 </div>
 
-                <!-- Pengaturan Konfigurasi Cloud untuk Domain Vercel Mandiri -->
-                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                <!-- Tautan Langsung Lintas Perangkat -->
+                <div class="space-y-3">
                     <div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Konfigurasi Database Online untuk Vercel Mandiri</h4>
-                        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                            Jika Anda men-deploy file HTML ini ke domain Vercel pribadi Anda (di luar pratinjau ini), tempel konfigurasi proyek Firebase Web Anda (<code class="bg-white px-1 rounded border border-slate-200">{"apiKey":"...","projectId":"..."}</code>) agar data nilai tersinkron lintas perangkat:
-                        </p>
+                        <label for="shareStudentUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            2. Tautan Langsung Portal Siswa (Untuk Dibagikan ke Siswa)
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="shareStudentUrlInput" type="text" readonly class="flex-1 px-3.5 py-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl text-slate-700 focus:outline-none">
+                            <button id="btnCopyStudentUrl" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm whitespace-nowrap">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                Salin Link Siswa
+                            </button>
+                        </div>
                     </div>
-                    <textarea id="inpCustomFirebaseConfig" rows="3" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] text-slate-400">Konfigurasi otomatis ikut tersemat pada tombol Salin Link Siswa.</span>
-                        <button id="btnConnectCustomFirebase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-900 transition">
-                            Hubungkan Config
-                        </button>
+
+                    <div>
+                        <label for="shareTeacherUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            3. Tautan Dashboard Guru (Untuk Dibuka di Laptop / HP Guru Lain)
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="shareTeacherUrlInput" type="text" readonly class="flex-1 px-3.5 py-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl text-slate-700 focus:outline-none">
+                            <button id="btnCopyTeacherUrl" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-900 transition shadow-sm whitespace-nowrap">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                Salin Link Guru
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Panduan 3 Langkah Deploy ke Vercel -->
-                <div class="p-4 rounded-2xl border border-indigo-100 bg-indigo-50/50 space-y-2 text-xs text-slate-700">
-                    <div class="font-bold text-indigo-900">Langkah Publikasi Online ke Vercel:</div>
-                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
-                        <li>Simpan kode aplikasi ini dalam satu folder dengan nama file <code class="bg-white px-1.5 py-0.5 rounded font-semibold text-slate-800">index.html</code>.</li>
-                        <li>Buka <strong>vercel.com</strong>, buat proyek baru, lalu unggah folder tersebut (atau hubungkan repositori GitHub Anda) hingga mendapatkan domain <code class="bg-white px-1.5 py-0.5 rounded font-semibold text-slate-800">https://nama-sekolah.vercel.app</code>.</li>
-                        <li>Salin tautan dari tombol <strong>Salin Link Siswa</strong> di atas dan bagikan kepada siswa untuk mengecek nilai <strong>UH, UTS, dan ASAS</strong>.</li>
-                    </ol>
-                </div>
+                <!-- Pengaturan Konfigurasi Cloud Opsional (Jika Menggunakan Akun Firebase Sendiri) -->
+                <details class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                    <summary class="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer select-none">
+                        Opsional: Gunakan Proyek Firebase Pribadi
+                    </summary>
+                    <div class="mt-3 space-y-2.5">
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            Secara default aplikasi sudah memakai database cloud aktif. Jika Anda ingin memakai database Firebase pribadi Anda sendiri, tempel JSON <code class="bg-white px-1 rounded border border-slate-200">firebaseConfig</code> di bawah lalu klik <strong>Hubungkan Config</strong> sebelum mengunduh <code class="bg-white px-1 rounded border border-slate-200">index.html</code>:
+                        </p>
+                        <textarea id="inpCustomFirebaseConfig" rows="3" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        <div class="flex justify-end">
+                            <button id="btnConnectCustomFirebase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-900 transition">
+                                Hubungkan Config Pribadi
+                            </button>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end">
@@ -1258,299 +1291,38 @@
             let loggedInStudentSession = null; // { name, kelas, subject, examType }
 
             // State Cloud Firestore
-            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            let activeAppId = typeof __app_id !== 'undefined'
+                ? __app_id
+                : (typeof window.__EMBEDDED_APP_ID__ !== 'undefined' ? window.__EMBEDDED_APP_ID__ : 'default-app-id');
             let db = null;
             let auth = null;
             let currentCloudUser = null;
             let isCloudConnected = false;
             let isInitialCloudSyncPending = true;
+            let activeRuntimeFirebaseConfig = null;
             let activeCustomFirebaseConfig = null;
+            let pendingStudentLoginCredentials = null;
             let unsubscribeStudents = null;
             let unsubscribeSettings = null;
 
+            const LOCAL_BACKUP_KEY = 'cbt_smp_cloud_backup_v3';
+
             function sanitizeForFirestore(value) {
                 if (value === undefined) return null;
-                if (Array.isArray(value)) return value.map(sanitizeForFirestore);
-                if (value !== null && typeof value === 'object') {
-                    const clean = {};
-                    Object.keys(value).forEach(k => {
-                        clean[k] = sanitizeForFirestore(value[k]);
-                    });
-                    return clean;
+                if (value === null || typeof value !== 'object') return value;
+                if (Array.isArray(value)) {
+                    return value.map(item => sanitizeForFirestore(item));
                 }
-                return value;
+                const cleanObj = {};
+                Object.keys(value).forEach(key => {
+                    const v = value[key];
+                    if (v !== undefined) {
+                        cleanObj[key] = sanitizeForFirestore(v);
+                    }
+                });
+                return cleanObj;
             }
 
-            function updateCloudStatusUI(state, detailText = '') {
-                const badge = document.getElementById('cloudStatusBadge');
-                const box = document.getElementById('cloudConnectionStatusBox');
-                const title = document.getElementById('cloudConnectionTitle');
-                const desc = document.getElementById('cloudConnectionDesc');
-                const countBadge = document.getElementById('cloudRecordCountBadge');
-                const studentBanner = document.getElementById('studentCloudSyncBanner');
-
-                if (countBadge) {
-                    countBadge.textContent = `${studentsData.length} data siswa tersinkron`;
-                }
-
-                if (studentBanner) {
-                    studentBanner.classList.toggle('hidden', !(isCloudConnected && isInitialCloudSyncPending));
-                }
-
-                if (state === 'connected') {
-                    if (badge) {
-                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online Cloud Aktif`;
-                    }
-                    if (box) box.className = 'p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                    if (title) {
-                        title.className = 'text-xs font-bold uppercase tracking-wider text-emerald-800';
-                        title.textContent = 'Terhubung ke Cloud Database Real-Time';
-                    }
-                    if (desc) {
-                        desc.className = 'text-xs text-emerald-700';
-                        desc.textContent = detailText || 'Setiap nilai yang disimpan guru otomatis tampil secara online di Portal Siswa (Vercel).';
-                    }
-                } else if (state === 'connecting') {
-                    if (badge) {
-                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Menghubungkan Cloud...`;
-                    }
-                    if (desc) desc.textContent = 'Menghubungkan ke server database online...';
-                } else {
-                    if (badge) {
-                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
-                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Setup Cloud Vercel`;
-                    }
-                    if (box) box.className = 'p-4 rounded-2xl border border-amber-200 bg-amber-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                    if (title) {
-                        title.className = 'text-xs font-bold uppercase tracking-wider text-amber-900';
-                        title.textContent = 'Menunggu Konfigurasi Cloud Online';
-                    }
-                    if (desc) {
-                        desc.className = 'text-xs text-amber-800';
-                        desc.textContent = detailText || 'Tempel konfigurasi Firebase Web di bawah agar data tersinkron online saat di-hosting di Vercel.';
-                    }
-                }
-            }
-
-            function extractFirebaseConfigFromHash() {
-                try {
-                    const hash = window.location.hash || '';
-                    const match = hash.match(/fb=([^&]+)/);
-                    if (match && match[1]) {
-                        const decoded = decodeURIComponent(match[1]);
-                        const parsed = JSON.parse(decoded);
-                        if (parsed && parsed.apiKey && parsed.projectId) {
-                            return parsed;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Hash config tidak valid:', e);
-                }
-                return null;
-            }
-
-            async function initCloudSync(customConfig = null) {
-                let firebaseConfig = customConfig || extractFirebaseConfigFromHash();
-                if (!firebaseConfig && typeof __firebase_config !== 'undefined') {
-                    try {
-                        firebaseConfig = JSON.parse(__firebase_config);
-                    } catch (e) {
-                        firebaseConfig = null;
-                    }
-                }
-
-                if (!firebaseConfig || !firebaseConfig.apiKey) {
-                    isCloudConnected = false;
-                    isInitialCloudSyncPending = false;
-                    updateCloudStatusUI('offline');
-                    return;
-                }
-
-                activeCustomFirebaseConfig = customConfig || extractFirebaseConfigFromHash();
-                updateCloudStatusUI('connecting');
-
-                try {
-                    if (unsubscribeStudents) {
-                        unsubscribeStudents();
-                        unsubscribeStudents = null;
-                    }
-                    if (unsubscribeSettings) {
-                        unsubscribeSettings();
-                        unsubscribeSettings = null;
-                    }
-
-                    const appName = customConfig ? 'custom-vercel-app-' + Date.now() : '[DEFAULT]';
-                    const app = initializeApp(firebaseConfig, appName);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-
-                    // RULE 3: Auth Before Queries
-                    if (!customConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-
-                    currentCloudUser = auth.currentUser;
-                    if (!currentCloudUser) {
-                        isCloudConnected = false;
-                        isInitialCloudSyncPending = false;
-                        updateCloudStatusUI('offline', 'Autentikasi cloud gagal.');
-                        return;
-                    }
-
-                    isCloudConnected = true;
-                    isInitialCloudSyncPending = true;
-                    updateCloudStatusUI('connected');
-
-                    // RULE 1: Strict Path /artifacts/{appId}/public/data/{collectionName}
-                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cbt_settings', 'main');
-                    const studentsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'cbt_students');
-
-                    unsubscribeSettings = onSnapshot(
-                        settingsDocRef,
-                        (docSnap) => {
-                            if (docSnap.exists()) {
-                                const data = docSnap.data();
-                                if (data.appConfig) {
-                                    appConfig = {
-                                        ...JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
-                                        ...data.appConfig
-                                    };
-                                }
-                                if (Array.isArray(data.subjectsList) && data.subjectsList.length > 0) {
-                                    subjectsList = data.subjectsList;
-                                    if (!subjectsList.includes(activeSubject)) {
-                                        activeSubject = subjectsList[0];
-                                    }
-                                }
-                                populateDropdowns();
-                                if (currentAppMode === 'teacher' && isTeacherAuthenticated) {
-                                    renderTable();
-                                } else if (currentAppMode === 'student') {
-                                    renderStudentPortal();
-                                }
-                            }
-                        },
-                        (error) => {
-                            console.error('Error snapshot pengaturan:', error);
-                        }
-                    );
-
-                    // RULE 2: Simple collection() query without orderBy/where/limit
-                    unsubscribeStudents = onSnapshot(
-                        studentsColRef,
-                        (querySnapshot) => {
-                            const fetched = [];
-                            querySnapshot.forEach((docItem) => {
-                                const d = docItem.data();
-                                if (d && d.name) {
-                                    fetched.push({
-                                        ...d,
-                                        id: d.id || docItem.id,
-                                        uraianItems: Array.isArray(d.uraianItems) ? d.uraianItems : createEmptyUraianItems(null)
-                                    });
-                                }
-                            });
-                            fetched.sort(compareClassAndName);
-                            studentsData = fetched;
-                            isInitialCloudSyncPending = false;
-                            updateCloudStatusUI('connected');
-
-                            if (currentAppMode === 'teacher' && isTeacherAuthenticated) {
-                                renderTable();
-                                if (activeStudentId) {
-                                    renderStudentModalContent();
-                                }
-                            } else if (currentAppMode === 'student') {
-                                renderStudentPortal();
-                            }
-                        },
-                        (error) => {
-                            console.error('Error snapshot data siswa:', error);
-                            isInitialCloudSyncPending = false;
-                            updateCloudStatusUI('offline', 'Gagal membaca data dari server cloud.');
-                        }
-                    );
-                } catch (err) {
-                    console.error('Gagal menginisialisasi Firebase Cloud:', err);
-                    isCloudConnected = false;
-                    isInitialCloudSyncPending = false;
-                    updateCloudStatusUI('offline', 'Konfigurasi Firebase tidak valid atau gagal terhubung.');
-                }
-            }
-
-            async function saveStudentToCloud(student) {
-                if (!db || !currentCloudUser || !student || !student.id) return;
-                try {
-                    const studentRef = doc(db, 'artifacts', appId, 'public', 'data', 'cbt_students', student.id);
-                    await setDoc(studentRef, sanitizeForFirestore(student));
-                } catch (err) {
-                    console.error('Gagal menyimpan data siswa ke cloud:', err);
-                    showToast('Gagal menyinkronkan data siswa ke cloud.', 'error');
-                }
-            }
-
-            async function saveBatchStudentsToCloud(studentsListToSave) {
-                if (!db || !currentCloudUser || !Array.isArray(studentsListToSave) || studentsListToSave.length === 0) return;
-                try {
-                    const chunkSize = 400;
-                    for (let i = 0; i < studentsListToSave.length; i += chunkSize) {
-                        const batch = writeBatch(db);
-                        const chunk = studentsListToSave.slice(i, i + chunkSize);
-                        chunk.forEach(st => {
-                            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'cbt_students', st.id);
-                            batch.set(ref, sanitizeForFirestore(st));
-                        });
-                        await batch.commit();
-                    }
-                } catch (err) {
-                    console.error('Gagal menyimpan batch siswa ke cloud:', err);
-                    showToast('Gagal mengunggah data massal ke cloud.', 'error');
-                }
-            }
-
-            async function deleteBatchStudentsFromCloud(studentIds) {
-                if (!db || !currentCloudUser || !Array.isArray(studentIds) || studentIds.length === 0) return;
-                try {
-                    const chunkSize = 400;
-                    for (let i = 0; i < studentIds.length; i += chunkSize) {
-                        const batch = writeBatch(db);
-                        const chunk = studentIds.slice(i, i + chunkSize);
-                        chunk.forEach(id => {
-                            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'cbt_students', id);
-                            batch.delete(ref);
-                        });
-                        await batch.commit();
-                    }
-                } catch (err) {
-                    console.error('Gagal menghapus data siswa dari cloud:', err);
-                    showToast('Gagal menghapus data di cloud.', 'error');
-                }
-            }
-
-            async function saveSettingsToCloud() {
-                if (!db || !currentCloudUser) return;
-                try {
-                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'cbt_settings', 'main');
-                    await setDoc(settingsRef, sanitizeForFirestore({
-                        appConfig,
-                        subjectsList,
-                        updatedAt: Date.now()
-                    }));
-                } catch (err) {
-                    console.error('Gagal menyimpan pengaturan ke cloud:', err);
-                }
-            }
-
-            function saveAllState() {
-                studentsData.sort(compareClassAndName);
-                updateCloudStatusUI(isCloudConnected ? 'connected' : 'offline');
-            }
-
-            // Urutkan berdasarkan kelas (7A-9D), lalu abjad nama siswa (A-Z)
             function compareClassAndName(a, b) {
                 const idxA = SMP_CLASSES.indexOf(a.kelas);
                 const idxB = SMP_CLASSES.indexOf(b.kelas);
@@ -1560,6 +1332,44 @@
                     return idxA - idxB;
                 }
                 return String(a.name || '').localeCompare(String(b.name || ''), 'id', { sensitivity: 'base' });
+            }
+
+            function saveAllState() {
+                try {
+                    studentsData.sort(compareClassAndName);
+                    localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({
+                        appConfig,
+                        subjectsList,
+                        activeSubject,
+                        activeExamType,
+                        studentsData
+                    }));
+                } catch (e) {
+                    console.warn('Gagal menyimpan cadangan lokal:', e);
+                }
+            }
+
+            function loadLocalBackupState() {
+                try {
+                    const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed.appConfig) appConfig = parsed.appConfig;
+                    if (Array.isArray(parsed.subjectsList) && parsed.subjectsList.length > 0) {
+                        subjectsList = parsed.subjectsList;
+                    }
+                    if (parsed.activeSubject && subjectsList.includes(parsed.activeSubject)) {
+                        activeSubject = parsed.activeSubject;
+                    }
+                    if (parsed.activeExamType && EXAM_TYPES[parsed.activeExamType]) {
+                        activeExamType = parsed.activeExamType;
+                    }
+                    if (Array.isArray(parsed.studentsData)) {
+                        studentsData = parsed.studentsData;
+                    }
+                } catch (e) {
+                    console.warn('Gagal memuat cadangan lokal:', e);
+                }
             }
 
             function showToast(message, type = 'info') {
@@ -1582,64 +1392,386 @@
             }
 
             function copyTextToClipboard(text) {
-                const tempArea = document.createElement('textarea');
-                tempArea.value = text;
-                tempArea.setAttribute('readonly', '');
-                tempArea.style.position = 'fixed';
-                tempArea.style.left = '-9999px';
-                document.body.appendChild(tempArea);
-                tempArea.select();
-                let success = false;
                 try {
-                    success = document.execCommand('copy');
-                } catch (err) {
-                    success = false;
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.left = '-9999px';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    tempInput.setSelectionRange(0, tempInput.value.length);
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    return success;
+                } catch (e) {
+                    return false;
                 }
-                tempArea.remove();
-                return success;
             }
 
-            function buildStudentPortalShareUrl() {
-                const baseUrl = window.location.origin + window.location.pathname;
-                let url = `${baseUrl}?mode=siswa`;
-                if (activeCustomFirebaseConfig && activeCustomFirebaseConfig.apiKey) {
-                    url += `#fb=${encodeURIComponent(JSON.stringify(activeCustomFirebaseConfig))}`;
-                }
-                return url;
+            // =========================================================================
+            // SINKRONISASI CLOUD FIRESTORE REAL-TIME (AUTO-SYNC LINTAS PERANGKAT)
+            // =========================================================================
+            const CUSTOM_FB_STORAGE_KEY = 'cbt_smp_custom_firebase_v1';
+
+            function encodeBase64Utf8(str) {
+                return btoa(unescape(encodeURIComponent(str)));
             }
 
-            function populateDropdowns() {
-                const subjectsHtml = subjectsList.map(sub =>
-                    `<option value="${escapeHtml(sub)}" ${sub === activeSubject ? 'selected' : ''}>${escapeHtml(sub)}</option>`
-                ).join('');
+            function decodeBase64Utf8(b64) {
+                return decodeURIComponent(escape(atob(b64)));
+            }
 
-                // 1. Subject Selector Guru & Portal Siswa
-                const subjectSel = document.getElementById('subjectSelector');
-                if (subjectSel) subjectSel.innerHTML = subjectsHtml;
+            function resolveFirebaseConfig() {
+                // 1. Cek parameter URL (?fb=...) jika dibuka lewat tautan berbagi
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const urlAppId = params.get('appid');
+                    if (urlAppId) {
+                        activeAppId = urlAppId;
+                    }
+                    const fbParam = params.get('fb');
+                    if (fbParam) {
+                        const decoded = JSON.parse(decodeBase64Utf8(fbParam));
+                        if (decoded && decoded.apiKey && decoded.projectId) {
+                            return decoded;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Parameter fb pada URL tidak valid:', e);
+                }
 
-                const loginSubSel = document.getElementById('loginStudentSubject');
-                if (loginSubSel) {
-                    const prevLoginSub = loginSubSel.value;
-                    loginSubSel.innerHTML = subjectsList.map(sub =>
-                        `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`
-                    ).join('');
-                    if (prevLoginSub && subjectsList.includes(prevLoginSub)) {
-                        loginSubSel.value = prevLoginSub;
+                // 2. Cek konfigurasi tertanam pada file index.html hasil unduhan Vercel
+                if (typeof window.__EMBEDDED_FIREBASE_CONFIG__ !== 'undefined' &&
+                    window.__EMBEDDED_FIREBASE_CONFIG__ &&
+                    window.__EMBEDDED_FIREBASE_CONFIG__.apiKey) {
+                    return window.__EMBEDDED_FIREBASE_CONFIG__;
+                }
+
+                // 3. Cek konfigurasi Firebase pribadi yang disimpan guru di browser
+                try {
+                    const savedCustom = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+                    if (savedCustom) {
+                        const parsed = JSON.parse(savedCustom);
+                        if (parsed && parsed.apiKey && parsed.projectId) {
+                            activeCustomFirebaseConfig = parsed;
+                            return parsed;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Gagal membaca custom Firebase config:', e);
+                }
+
+                // 4. Cek variabel global __firebase_config bawaan environment
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    try {
+                        const parsedGlobal = typeof __firebase_config === 'string'
+                            ? JSON.parse(__firebase_config)
+                            : __firebase_config;
+                        if (parsedGlobal && parsedGlobal.apiKey) {
+                            return parsedGlobal;
+                        }
+                    } catch (e) {
+                        console.warn('Gagal mem-parsing __firebase_config:', e);
                     }
                 }
 
-                const sessionSubSel = document.getElementById('sessionSwitchSubject');
-                if (sessionSubSel) {
-                    sessionSubSel.innerHTML = subjectsList.map(sub =>
-                        `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`
-                    ).join('');
+                return null;
+            }
+
+            function updateCloudStatusUI(state, detailText = '') {
+                const badge = document.getElementById('cloudStatusBadge');
+                const modalTitle = document.getElementById('cloudConnectionTitle');
+                const modalDesc = document.getElementById('cloudConnectionDesc');
+                const modalBox = document.getElementById('cloudConnectionStatusBox');
+                const countBadge = document.getElementById('cloudRecordCountBadge');
+                const studentOnlineBanner = document.getElementById('studentOnlineReadyBanner');
+                const studentOnlineCount = document.getElementById('studentOnlineRecordCount');
+
+                if (countBadge) {
+                    countBadge.textContent = `${studentsData.length} data tersinkron`;
+                }
+                if (studentOnlineCount) {
+                    studentOnlineCount.textContent = `${studentsData.length} data tersedia`;
                 }
 
-                // 2. Exam Type Selector Guru
-                const examSel = document.getElementById('examTypeSelector');
-                if (examSel) examSel.value = activeExamType;
+                if (state === 'connected') {
+                    if (badge) {
+                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online Auto-Sync`;
+                    }
+                    if (modalBox) {
+                        modalBox.className = 'p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    }
+                    if (modalTitle) {
+                        modalTitle.className = 'text-xs font-bold uppercase tracking-wider text-emerald-800';
+                        modalTitle.textContent = 'Terhubung ke Database Cloud (Aktif)';
+                    }
+                    if (modalDesc) {
+                        modalDesc.className = 'text-xs text-emerald-700';
+                        modalDesc.textContent = detailText || 'Seluruh nilai ujian otomatis tersinkronisasi secara real-time di semua perangkat.';
+                    }
+                    if (studentOnlineBanner && currentAppMode === 'student') {
+                        studentOnlineBanner.classList.remove('hidden');
+                    }
+                } else if (state === 'connecting') {
+                    if (badge) {
+                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Menghubungkan Cloud...`;
+                    }
+                    if (modalTitle) modalTitle.textContent = 'Menghubungkan ke Database Cloud...';
+                    if (modalDesc) modalDesc.textContent = detailText || 'Sedang melakukan autentikasi dan memuat data terbaru...';
+                } else {
+                    if (badge) {
+                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-300';
+                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Mode Penyimpanan Lokal`;
+                    }
+                    if (modalBox) {
+                        modalBox.className = 'p-4 rounded-2xl border border-amber-200 bg-amber-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    }
+                    if (modalTitle) {
+                        modalTitle.className = 'text-xs font-bold uppercase tracking-wider text-amber-800';
+                        modalTitle.textContent = 'Mode Lokal (Belum Terhubung Cloud)';
+                    }
+                    if (modalDesc) {
+                        modalDesc.className = 'text-xs text-amber-700';
+                        modalDesc.textContent = detailText || 'Data tersimpan di perangkat ini. Masukkan Firebase Config pribadi jika ingin sinkronisasi antarperangkat di domain Vercel mandiri.';
+                    }
+                    if (studentOnlineBanner) {
+                        studentOnlineBanner.classList.add('hidden');
+                    }
+                }
+            }
 
-                // 3. Class Filter (7A-9D)
+            async function syncStudentToCloud(studentObj) {
+                saveAllState();
+                if (!isCloudConnected || !db || !currentCloudUser) return;
+                try {
+                    const studentRef = doc(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_students', studentObj.id);
+                    await setDoc(studentRef, sanitizeForFirestore(studentObj));
+                } catch (err) {
+                    console.error('Gagal menyinkronkan data siswa ke cloud:', err);
+                }
+            }
+
+            async function syncMultipleStudentsToCloud(studentList) {
+                saveAllState();
+                if (!isCloudConnected || !db || !currentCloudUser || !Array.isArray(studentList) || studentList.length === 0) return;
+                try {
+                    const chunkSize = 400;
+                    for (let i = 0; i < studentList.length; i += chunkSize) {
+                        const batch = writeBatch(db);
+                        const slice = studentList.slice(i, i + chunkSize);
+                        slice.forEach(st => {
+                            const ref = doc(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_students', st.id);
+                            batch.set(ref, sanitizeForFirestore(st));
+                        });
+                        await batch.commit();
+                    }
+                } catch (err) {
+                    console.error('Gagal batch sync ke cloud:', err);
+                }
+            }
+
+            async function deleteStudentIdsFromCloud(idsToDelete) {
+                saveAllState();
+                if (!isCloudConnected || !db || !currentCloudUser || !Array.isArray(idsToDelete) || idsToDelete.length === 0) return;
+                try {
+                    const chunkSize = 400;
+                    for (let i = 0; i < idsToDelete.length; i += chunkSize) {
+                        const batch = writeBatch(db);
+                        const slice = idsToDelete.slice(i, i + chunkSize);
+                        slice.forEach(id => {
+                            const ref = doc(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_students', id);
+                            batch.delete(ref);
+                        });
+                        await batch.commit();
+                    }
+                } catch (err) {
+                    console.error('Gagal menghapus data siswa di cloud:', err);
+                }
+            }
+
+            async function syncMetaConfigToCloud() {
+                saveAllState();
+                if (!isCloudConnected || !db || !currentCloudUser) return;
+                try {
+                    const metaRef = doc(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_meta', 'config');
+                    await setDoc(metaRef, sanitizeForFirestore({
+                        appConfig,
+                        subjectsList,
+                        updatedAt: Date.now()
+                    }));
+                } catch (err) {
+                    console.error('Gagal menyinkronkan pengaturan ke cloud:', err);
+                }
+            }
+
+            async function initCloudSync(customConfigOverride = null) {
+                const fbConfig = customConfigOverride || resolveFirebaseConfig();
+                if (!fbConfig || !fbConfig.apiKey) {
+                    isCloudConnected = false;
+                    isInitialCloudSyncPending = false;
+                    updateCloudStatusUI('offline');
+                    return;
+                }
+
+                activeRuntimeFirebaseConfig = fbConfig;
+                updateCloudStatusUI('connecting');
+
+                const syncBanner = document.getElementById('studentCloudSyncBanner');
+                if (syncBanner && currentAppMode === 'student') {
+                    syncBanner.classList.remove('hidden');
+                }
+
+                try {
+                    if (typeof unsubscribeStudents === 'function') {
+                        unsubscribeStudents();
+                        unsubscribeStudents = null;
+                    }
+                    if (typeof unsubscribeSettings === 'function') {
+                        unsubscribeSettings();
+                        unsubscribeSettings = null;
+                    }
+
+                    const appInstanceName = 'cbt-portal-' + Date.now();
+                    const firebaseApp = initializeApp(fbConfig, appInstanceName);
+                    auth = getAuth(firebaseApp);
+                    db = getFirestore(firebaseApp);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !customConfigOverride) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentCloudUser = auth.currentUser;
+                    isCloudConnected = true;
+
+                    // Listener 1: Pengaturan bobot & daftar mata pelajaran
+                    const metaDocRef = doc(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_meta', 'config');
+                    unsubscribeSettings = onSnapshot(metaDocRef, (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            if (data.appConfig) {
+                                appConfig = data.appConfig;
+                            }
+                            if (Array.isArray(data.subjectsList) && data.subjectsList.length > 0) {
+                                subjectsList = data.subjectsList;
+                                if (!subjectsList.includes(activeSubject)) {
+                                    activeSubject = subjectsList[0];
+                                }
+                            }
+                            saveAllState();
+                            populateDropdowns();
+                            if (currentAppMode === 'teacher' && isTeacherAuthenticated) {
+                                renderTable();
+                            } else if (currentAppMode === 'student' && loggedInStudentSession) {
+                                renderStudentPortal();
+                            }
+                        } else if (studentsData.length > 0 || subjectsList.length !== DEFAULT_SUBJECTS.length) {
+                            syncMetaConfigToCloud();
+                        }
+                    }, (err) => {
+                        console.warn('Listener pengaturan cloud terputus:', err);
+                    });
+
+                    // Listener 2: Koleksi seluruh data nilai siswa real-time
+                    const studentsColRef = collection(db, 'artifacts', activeAppId, 'public', 'data', 'cbt_students');
+                    let initialSnapshotDone = false;
+
+                    unsubscribeStudents = onSnapshot(studentsColRef, (querySnapshot) => {
+                        const cloudList = [];
+                        querySnapshot.forEach((docSnap) => {
+                            const item = docSnap.data();
+                            if (item && item.id) {
+                                if (!item.examType) item.examType = 'UH';
+                                cloudList.push(item);
+                            }
+                        });
+
+                        // Jika cloud masih kosong pada koneksi pertama namun lokal punya data, unggah ke cloud
+                        if (!initialSnapshotDone && cloudList.length === 0 && studentsData.length > 0) {
+                            syncMultipleStudentsToCloud(studentsData);
+                        } else {
+                            studentsData = cloudList.sort(compareClassAndName);
+                            saveAllState();
+                        }
+
+                        initialSnapshotDone = true;
+                        isInitialCloudSyncPending = false;
+
+                        if (syncBanner) {
+                            syncBanner.classList.add('hidden');
+                        }
+                        updateCloudStatusUI('connected');
+                        refreshShareLinks();
+
+                        if (currentAppMode === 'teacher' && isTeacherAuthenticated) {
+                            renderTable();
+                            if (activeStudentId) {
+                                renderStudentModalContent();
+                            }
+                        } else if (currentAppMode === 'student') {
+                            if (pendingStudentLoginCredentials) {
+                                const creds = pendingStudentLoginCredentials;
+                                pendingStudentLoginCredentials = null;
+                                completeStudentLoginAttempt(creds.name, creds.kelas, creds.subject, creds.examType);
+                            } else if (loggedInStudentSession) {
+                                renderStudentPortal();
+                            }
+                        }
+                    }, (err) => {
+                        console.error('Error listener data siswa cloud:', err);
+                        isInitialCloudSyncPending = false;
+                        if (syncBanner) syncBanner.classList.add('hidden');
+                        updateCloudStatusUI('offline', 'Gagal membaca data cloud. Periksa izin Firestore Rules.');
+                    });
+
+                } catch (error) {
+                    console.error('Inisialisasi Cloud Firestore gagal:', error);
+                    isCloudConnected = false;
+                    isInitialCloudSyncPending = false;
+                    if (syncBanner) syncBanner.classList.add('hidden');
+                    updateCloudStatusUI('offline', 'Koneksi cloud tidak tersedia, menggunakan penyimpanan lokal.');
+                }
+            }
+
+            // =========================================================================
+            // PENGISIAN DROPDOWN (MAPEL, UJIAN, KELAS)
+            // =========================================================================
+            function populateDropdowns() {
+                const subjectOptionsHtml = subjectsList.map(sub =>
+                    `<option value="${escapeHtml(sub)}" ${sub === activeSubject ? 'selected' : ''}>${escapeHtml(sub)}</option>`
+                ).join('');
+
+                const subjectSel = document.getElementById('subjectSelector');
+                if (subjectSel) {
+                    subjectSel.innerHTML = subjectOptionsHtml;
+                    subjectSel.value = activeSubject;
+                }
+
+                const loginSubjectSel = document.getElementById('loginStudentSubject');
+                if (loginSubjectSel) {
+                    const prevVal = loginSubjectSel.value;
+                    loginSubjectSel.innerHTML = subjectOptionsHtml;
+                    if (prevVal && subjectsList.includes(prevVal)) {
+                        loginSubjectSel.value = prevVal;
+                    }
+                }
+
+                const sessionSubjectSel = document.getElementById('sessionSwitchSubject');
+                if (sessionSubjectSel) {
+                    sessionSubjectSel.innerHTML = subjectOptionsHtml;
+                    if (loggedInStudentSession && subjectsList.includes(loggedInStudentSession.subject)) {
+                        sessionSubjectSel.value = loggedInStudentSession.subject;
+                    }
+                }
+
+                const examSel = document.getElementById('examTypeSelector');
+                if (examSel) {
+                    examSel.value = activeExamType;
+                }
+
                 const classFilter = document.getElementById('classFilter');
                 if (classFilter) {
                     const prevClass = classFilter.value || 'ALL';
@@ -1648,7 +1780,6 @@
                     classFilter.value = (prevClass === 'ALL' || SMP_CLASSES.includes(prevClass)) ? prevClass : 'ALL';
                 }
 
-                // 4. Dropdown Kelas Modal & Login Siswa
                 const classOptionsHtml = SMP_CLASSES.map(c => `<option value="${c}" ${c === '9A' ? 'selected' : ''}>${c}</option>`).join('');
                 const inpClass = document.getElementById('inpStudentClass');
                 const pasteClass = document.getElementById('pasteDefaultClass');
@@ -1665,71 +1796,108 @@
             }
 
             // =========================================================================
-            // SWITCHER ANTARA LOGIN GURU, DASHBOARD GURU & PORTAL SISWA
+            // PENGATURAN MODE TAMPILAN (LOGIN GURU, DASHBOARD GURU, PORTAL SISWA)
             // =========================================================================
             function setAppMode(mode) {
                 currentAppMode = mode;
-                const isStudent = mode === 'student';
+                populateDropdowns();
 
                 const teacherLoginView = document.getElementById('teacherLoginView');
                 const teacherDashboardView = document.getElementById('teacherDashboardView');
+                const studentPortalView = document.getElementById('studentPortalView');
                 const teacherSelectorsBar = document.getElementById('teacherSelectorsBar');
                 const teacherActionToolbar = document.getElementById('teacherActionToolbar');
-                const studentPortalView = document.getElementById('studentPortalView');
                 const btnLogoutTeacher = document.getElementById('btnLogoutTeacher');
+                const headerModeBadge = document.getElementById('headerModeBadge');
+                const btnSwitchTeacherMode = document.getElementById('btnSwitchTeacherMode');
+                const btnSwitchTeacherLabel = document.getElementById('btnSwitchTeacherLabel');
+                const btnSwitchStudentMode = document.getElementById('btnSwitchStudentMode');
+                const studentOnlineBanner = document.getElementById('studentOnlineReadyBanner');
 
-                const modeBadge = document.getElementById('headerModeBadge');
-                const btnTeacher = document.getElementById('btnSwitchTeacherMode');
-                const btnTeacherLabel = document.getElementById('btnSwitchTeacherLabel');
-                const btnStudent = document.getElementById('btnSwitchStudentMode');
+                const activeTabClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
+                const inactiveTabClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
 
-                btnTeacherLabel.textContent = isTeacherAuthenticated ? 'Dashboard Guru' : 'Login Guru';
-                btnLogoutTeacher.classList.toggle('hidden', !isTeacherAuthenticated);
-
-                if (isStudent) {
-                    // Pastikan Dashboard Guru & data rekap tidak tampil saat siswa berada di Portal Siswa
+                if (mode === 'student') {
                     teacherLoginView.classList.add('hidden');
                     teacherDashboardView.classList.add('hidden');
                     teacherSelectorsBar.classList.add('hidden');
                     teacherActionToolbar.classList.add('hidden');
-                    studentPortalView.classList.remove('hidden');
+                    btnLogoutTeacher.classList.add('hidden');
 
-                    modeBadge.textContent = 'Portal Siswa';
-                    modeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-                    btnStudent.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
-                    btnTeacher.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-                    populateDropdowns();
+                    studentPortalView.classList.remove('hidden');
+                    btnSwitchTeacherMode.className = inactiveTabClass;
+                    btnSwitchTeacherLabel.textContent = isTeacherAuthenticated ? 'Dashboard Guru' : 'Login Guru';
+                    btnSwitchStudentMode.className = activeTabClass;
+
+                    headerModeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    headerModeBadge.textContent = 'Portal Siswa';
+
+                    if (studentOnlineBanner) {
+                        studentOnlineBanner.classList.toggle('hidden', !isCloudConnected);
+                    }
                     renderStudentPortal();
                 } else {
                     studentPortalView.classList.add('hidden');
-                    btnTeacher.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
-                    btnStudent.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                    btnSwitchTeacherMode.className = activeTabClass;
+                    btnSwitchStudentMode.className = inactiveTabClass;
 
-                    if (!isTeacherAuthenticated) {
-                        // Tampilkan form Login Guru dan sembunyikan total Dashboard Guru
-                        teacherLoginView.classList.remove('hidden');
-                        teacherDashboardView.classList.add('hidden');
-                        teacherSelectorsBar.classList.add('hidden');
-                        teacherActionToolbar.classList.add('hidden');
-
-                        const tbody = document.getElementById('resultsTableBody');
-                        if (tbody) tbody.innerHTML = '';
-
-                        modeBadge.textContent = 'Login Guru';
-                        modeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
-                    } else {
-                        // Guru sudah terautentikasi -> tampilkan Dashboard Guru
+                    if (isTeacherAuthenticated) {
                         teacherLoginView.classList.add('hidden');
                         teacherDashboardView.classList.remove('hidden');
                         teacherSelectorsBar.classList.remove('hidden');
                         teacherActionToolbar.classList.remove('hidden');
+                        btnLogoutTeacher.classList.remove('hidden');
+                        btnSwitchTeacherLabel.textContent = 'Dashboard Guru';
 
-                        modeBadge.textContent = 'Dashboard Guru';
-                        modeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+                        headerModeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+                        headerModeBadge.textContent = 'Dashboard Guru';
                         renderTable();
+                    } else {
+                        teacherDashboardView.classList.add('hidden');
+                        teacherSelectorsBar.classList.add('hidden');
+                        teacherActionToolbar.classList.add('hidden');
+                        btnLogoutTeacher.classList.add('hidden');
+                        teacherLoginView.classList.remove('hidden');
+                        btnSwitchTeacherLabel.textContent = 'Login Guru';
+
+                        headerModeBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+                        headerModeBadge.textContent = 'Login Guru';
                     }
                 }
             }
+
+            // =========================================================================
+            // AUTENTIKASI GURU (USERNAME: guru, PASSWORD: guru123)
+            // =========================================================================
+            document.getElementById('teacherLoginForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const userVal = (document.getElementById('loginTeacherUser').value || '').trim();
+                const passVal = document.getElementById('loginTeacherPass').value || '';
+                const errBox = document.getElementById('teacherLoginErrorBox');
+                const errText = document.getElementById('teacherLoginErrorText');
+
+                if (userVal === TEACHER_CREDENTIALS.username && passVal === TEACHER_CREDENTIALS.password) {
+                    isTeacherAuthenticated = true;
+                    errBox.classList.add('hidden');
+                    document.getElementById('loginTeacherPass').value = '';
+                    setAppMode('teacher');
+                    showToast('Berhasil masuk ke Dashboard Guru.');
+                } else {
+                    errText.textContent = 'Username atau password guru tidak sesuai. Silakan periksa kembali.';
+                    errBox.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('btnToggleTeacherPass').addEventListener('click', function () {
+                const passInput = document.getElementById('loginTeacherPass');
+                passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            });
+
+            document.getElementById('btnLogoutTeacher').addEventListener('click', function () {
+                isTeacherAuthenticated = false;
+                setAppMode('teacher');
+                showToast('Dashboard Guru telah dikunci kembali.');
+            });
 
             document.getElementById('btnSwitchTeacherMode').addEventListener('click', function () {
                 setAppMode('teacher');
@@ -1741,329 +1909,6 @@
 
             document.getElementById('btnGoToStudentPortalFromLogin').addEventListener('click', function () {
                 setAppMode('student');
-            });
-
-            document.getElementById('btnToggleTeacherPass').addEventListener('click', function () {
-                const passInput = document.getElementById('loginTeacherPass');
-                passInput.type = passInput.type === 'password' ? 'text' : 'password';
-            });
-
-            document.getElementById('teacherLoginForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const errorBox = document.getElementById('teacherLoginErrorBox');
-                const errorText = document.getElementById('teacherLoginErrorText');
-                errorBox.classList.add('hidden');
-
-                const username = (document.getElementById('loginTeacherUser').value || '').trim();
-                const password = document.getElementById('loginTeacherPass').value || '';
-
-                if (username === TEACHER_CREDENTIALS.username && password === TEACHER_CREDENTIALS.password) {
-                    isTeacherAuthenticated = true;
-                    document.getElementById('teacherLoginForm').reset();
-                    setAppMode('teacher');
-                    showToast('Login berhasil. Selamat datang di Dashboard Guru!');
-                } else {
-                    errorText.textContent = 'Username atau password guru salah. Gunakan user "guru" dan password yang benar.';
-                    errorBox.classList.remove('hidden');
-                }
-            });
-
-            document.getElementById('btnLogoutTeacher').addEventListener('click', function () {
-                isTeacherAuthenticated = false;
-                setAppMode('teacher');
-                showToast('Anda telah keluar. Dashboard Guru kini terkunci.');
-            });
-
-            // =========================================================================
-            // MODAL BAGIKAN LINK PORTAL SISWA & KONFIGURASI VERCEL
-            // =========================================================================
-            function openShareVercelModal() {
-                document.getElementById('shareStudentUrlInput').value = buildStudentPortalShareUrl();
-                if (activeCustomFirebaseConfig) {
-                    document.getElementById('inpCustomFirebaseConfig').value = JSON.stringify(activeCustomFirebaseConfig);
-                }
-                updateCloudStatusUI(isCloudConnected ? 'connected' : 'offline');
-                document.getElementById('shareVercelModal').classList.remove('hidden');
-            }
-
-            function closeShareVercelModal() {
-                document.getElementById('shareVercelModal').classList.add('hidden');
-            }
-
-            document.getElementById('btnOpenShareVercelModal').addEventListener('click', openShareVercelModal);
-            document.getElementById('btnCloseShareVercelModal').addEventListener('click', closeShareVercelModal);
-            document.getElementById('btnCloseShareVercelFooter').addEventListener('click', closeShareVercelModal);
-
-            document.getElementById('btnCopyStudentUrl').addEventListener('click', function () {
-                const urlInput = document.getElementById('shareStudentUrlInput');
-                const ok = copyTextToClipboard(urlInput.value);
-                if (ok) {
-                    showToast('Tautan Portal Siswa berhasil disalin! Siap dibagikan ke siswa.');
-                } else {
-                    urlInput.select();
-                    showToast('Silakan tekan Ctrl+C untuk menyalin tautan.', 'warning');
-                }
-            });
-
-            document.getElementById('btnConnectCustomFirebase').addEventListener('click', async function () {
-                const rawJson = (document.getElementById('inpCustomFirebaseConfig').value || '').trim();
-                if (!rawJson) {
-                    showToast('Tempel objek JSON firebaseConfig terlebih dahulu.', 'error');
-                    return;
-                }
-                try {
-                    const parsed = JSON.parse(rawJson);
-                    if (!parsed.apiKey || !parsed.projectId) {
-                        showToast('Konfigurasi harus memuat "apiKey" dan "projectId".', 'error');
-                        return;
-                    }
-                    await initCloudSync(parsed);
-                    document.getElementById('shareStudentUrlInput').value = buildStudentPortalShareUrl();
-                    showToast('Berhasil terhubung ke Firebase Cloud untuk Vercel!');
-                } catch (err) {
-                    showToast('Format JSON tidak valid. Periksa tanda kutip dan kurung kurawal.', 'error');
-                }
-            });
-
-            // =========================================================================
-            // LOGIKA LOGIN & TAMPILAN NILAI SISWA
-            // =========================================================================
-            function findStudentGradeRecord(fullName, kelas, subject, examType) {
-                const targetName = normalizeName(fullName);
-                return studentsData.find(s =>
-                    normalizeName(s.name) === targetName &&
-                    s.kelas === kelas &&
-                    s.subject === subject &&
-                    (s.examType || 'UH') === examType
-                ) || null;
-            }
-
-            function renderStudentPortal() {
-                const loginCard = document.getElementById('studentLoginCard');
-                const resultCard = document.getElementById('studentResultCard');
-
-                if (!loggedInStudentSession) {
-                    loginCard.classList.remove('hidden');
-                    resultCard.classList.add('hidden');
-                    return;
-                }
-
-                loginCard.classList.add('hidden');
-                resultCard.classList.remove('hidden');
-
-                const { name, kelas, subject, examType } = loggedInStudentSession;
-                const record = findStudentGradeRecord(name, kelas, subject, examType);
-
-                document.getElementById('resStudentName').textContent = record ? record.name : name.toUpperCase();
-                document.getElementById('resStudentClassBadge').textContent = `Kelas ${kelas}`;
-                document.getElementById('resStudentExamTitle').textContent = `${subject} • ${EXAM_TYPES[examType] || examType}`;
-
-                const sessionSubSel = document.getElementById('sessionSwitchSubject');
-                const sessionExamSel = document.getElementById('sessionSwitchExamType');
-                if (sessionSubSel) sessionSubSel.value = subject;
-                if (sessionExamSel) sessionExamSel.value = examType;
-
-                const bodyEl = document.getElementById('studentResultBody');
-
-                if (!record) {
-                    bodyEl.innerHTML = `
-                        <div class="py-10 px-4 text-center max-w-md mx-auto space-y-3">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-base font-bold text-slate-800">Nilai Belum Tersedia</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                                Belum ada data nilai untuk <strong>${escapeHtml(name)}</strong> (Kelas <strong>${escapeHtml(kelas)}</strong>) pada mata pelajaran <strong>${escapeHtml(subject)}</strong> ujian <strong>${escapeHtml(examType)}</strong>.
-                            </p>
-                            <p class="text-xs text-slate-400">
-                                Silakan pilih mata pelajaran atau jenis ujian lain di bagian atas, atau hubungi guru mata pelajaran.
-                            </p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                const ev = evaluateStudent(record, appConfig);
-                const wUraian = Number(appConfig.uraian.weight) || 2;
-                const kkm = Number(appConfig.kkm) || 75;
-
-                // Rincian status soal uraian (No. 46 - 50)
-                const uraianItems = Array.isArray(record.uraianItems) ? record.uraianItems : createEmptyUraianItems(null);
-                const uraianCardsHtml = uraianItems.map(item => `
-                    <div class="p-3 rounded-xl border ${item.graded ? 'bg-emerald-50/50 border-emerald-200' : 'bg-amber-50/50 border-amber-200'} text-center">
-                        <div class="text-[11px] font-bold text-slate-500">Uraian No. ${item.no}</div>
-                        <div class="text-sm font-extrabold mt-1 ${item.graded ? 'text-emerald-700' : 'text-amber-700'}">
-                            ${item.graded ? `${formatPoinComma(item.score)} / ${formatPoinComma(wUraian)}` : 'Belum Dinilai'}
-                        </div>
-                    </div>
-                `).join('');
-
-                // Rincian bagian objektif (jika tersedia detail per jenis soal)
-                const objectiveBreakdownHtml = !record.isImportedSummary ? `
-                    <div class="space-y-2.5">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Rincian Capaian Soal Objektif</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-700">PG Sederhana</div>
-                                    <div class="text-[11px] text-slate-500">${ev.pg.fullCorrect} dari ${ev.pg.count} soal benar</div>
-                                </div>
-                                <div class="text-sm font-extrabold text-indigo-600">${formatPoinComma(ev.pg.points)}/${formatPoinComma(ev.pg.max)}</div>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-700">PG Kompleks</div>
-                                    <div class="text-[11px] text-slate-500">${ev.pgk.fullCorrect} dari ${ev.pgk.count} soal benar penuh</div>
-                                </div>
-                                <div class="text-sm font-extrabold text-indigo-600">${formatPoinComma(ev.pgk.points)}/${formatPoinComma(ev.pgk.max)}</div>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-700">Benar-Salah</div>
-                                    <div class="text-[11px] text-slate-500">${ev.bs.fullCorrect} dari ${ev.bs.count} soal benar penuh</div>
-                                </div>
-                                <div class="text-sm font-extrabold text-indigo-600">${formatPoinComma(ev.bs.points)}/${formatPoinComma(ev.bs.max)}</div>
-                            </div>
-                        </div>
-                    </div>
-                ` : '';
-
-                bodyEl.innerHTML = `
-                    <div class="space-y-6">
-                        <!-- Highlight Nilai Akhir & Status KKM -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                            <div class="md:col-span-1 rounded-2xl p-5 ${ev.passedKKM ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'} flex flex-col justify-between">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-bold uppercase tracking-wider ${ev.passedKKM ? 'text-emerald-800' : 'text-amber-800'}">
-                                        Nilai Ujian (${escapeHtml(examType)})
-                                    </span>
-                                    ${ev.isTemporary
-                                        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-900">Sementara</span>`
-                                        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200/80 text-emerald-900">Final</span>`
-                                    }
-                                </div>
-                                <div class="my-3">
-                                    <div class="text-4xl sm:text-5xl font-extrabold tracking-tight ${ev.passedKKM ? 'text-emerald-700' : 'text-amber-700'}">
-                                        ${formatNilai(ev.finalScore)}
-                                    </div>
-                                    ${ev.isTemporary ? `<div class="text-xs text-slate-500 mt-1">*Nilai sementara sebelum koreksi soal uraian selesai</div>` : ''}
-                                </div>
-                                <div>
-                                    ${ev.passedKKM
-                                        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-600 text-white">✓ Tuntas KKM (≥ ${kkm})</span>`
-                                        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-amber-600 text-white">Perlu Perbaikan / Remedial (KKM ${kkm})</span>`
-                                    }
-                                </div>
-                            </div>
-
-                            <!-- 4 Metrik Detail -->
-                            <div class="md:col-span-2 grid grid-cols-2 gap-3.5">
-                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-                                    <div class="text-xs font-semibold text-slate-500">Perolehan Poin</div>
-                                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                                        ${formatPoinComma(ev.totalPoints)}<span class="text-sm font-semibold text-slate-400">/${formatPoinComma(ev.activeMaxPoints)}</span>
-                                    </div>
-                                    <div class="text-[11px] text-slate-400 mt-1">Total poin tercapai dari poin maksimal aktif</div>
-                                </div>
-
-                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-                                    <div class="text-xs font-semibold text-slate-500">Jumlah Soal Benar</div>
-                                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                                        ${ev.totalFullCorrect}<span class="text-sm font-semibold text-slate-400">/${ev.activeQuestions}</span>
-                                    </div>
-                                    <div class="text-[11px] text-slate-400 mt-1">Nomor terjawab benar penuh</div>
-                                </div>
-
-                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-                                    <div class="text-xs font-semibold text-slate-500">Durasi Pengerjaan</div>
-                                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${escapeHtml(record.duration)}</div>
-                                    <div class="text-[11px] text-slate-400 mt-1">Status pengerjaan: <strong class="text-emerald-600">Tuntas</strong></div>
-                                </div>
-
-                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-                                    <div class="text-xs font-semibold text-slate-500">Catatan Pelanggaran</div>
-                                    <div class="text-xl sm:text-2xl font-extrabold mt-1 ${Number(record.violations) === 0 ? 'text-emerald-600' : 'text-rose-600'}">
-                                        ${Number(record.violations) === 0 ? '0× (Nihil)' : `${record.violations}×`}
-                                    </div>
-                                    <div class="text-[11px] text-slate-400 mt-1">Peringatan keluar layar saat ujian</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        ${objectiveBreakdownHtml}
-
-                        <!-- Status Penilaian Soal Uraian -->
-                        <div class="space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Status Penilaian Soal Uraian (No. 46–50)</h4>
-                                <span class="text-xs font-semibold text-slate-500">${ev.uraian.gradedCount} dari 5 nomor sudah dinilai</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                                ${uraianCardsHtml}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            document.getElementById('studentLoginForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const errorBox = document.getElementById('studentLoginErrorBox');
-                const errorText = document.getElementById('studentLoginErrorText');
-                errorBox.classList.add('hidden');
-
-                const fullName = (document.getElementById('loginStudentName').value || '').trim();
-                const kelas = document.getElementById('loginStudentClass').value;
-                const subject = document.getElementById('loginStudentSubject').value;
-                const examType = document.getElementById('loginStudentExamType').value;
-
-                if (!fullName || !kelas || !subject || !examType) {
-                    errorText.textContent = 'Mohon lengkapi Nama Lengkap, Kelas, Mata Pelajaran, dan Jenis Ujian terlebih dahulu.';
-                    errorBox.classList.remove('hidden');
-                    return;
-                }
-
-                const matched = findStudentGradeRecord(fullName, kelas, subject, examType);
-                if (!matched) {
-                    errorText.innerHTML = `Data nilai untuk <strong>${escapeHtml(fullName)}</strong> (Kelas <strong>${escapeHtml(kelas)}</strong>, Mapel <strong>${escapeHtml(subject)}</strong>, Ujian <strong>${escapeHtml(examType)}</strong>) tidak ditemukan. Periksa kembali penulisan nama lengkap Anda atau hubungi guru mata pelajaran.`;
-                    errorBox.classList.remove('hidden');
-                    return;
-                }
-
-                loggedInStudentSession = {
-                    name: matched.name,
-                    kelas: matched.kelas,
-                    subject: matched.subject,
-                    examType: matched.examType || examType
-                };
-
-                renderStudentPortal();
-                showToast(`Selamat datang, ${matched.name}!`);
-            });
-
-            document.getElementById('sessionSwitchSubject').addEventListener('change', function () {
-                if (!loggedInStudentSession) return;
-                loggedInStudentSession.subject = this.value;
-                renderStudentPortal();
-            });
-
-            document.getElementById('sessionSwitchExamType').addEventListener('change', function () {
-                if (!loggedInStudentSession) return;
-                loggedInStudentSession.examType = this.value;
-                renderStudentPortal();
-            });
-
-            document.getElementById('btnLogoutStudent').addEventListener('click', function () {
-                loggedInStudentSession = null;
-                document.getElementById('studentLoginErrorBox').classList.add('hidden');
-                renderStudentPortal();
-                showToast('Anda telah keluar dari Portal Siswa.');
-            });
-
-            document.getElementById('btnPrintStudentScore').addEventListener('click', function () {
-                window.print();
             });
 
             // =========================================================================
@@ -2217,6 +2062,280 @@
                 };
             }
 
+            // =========================================================================
+            // RENDER PORTAL SISWA (LOGIN & KARTU HASIL NILAI)
+            // =========================================================================
+            function findMatchingStudentRecord(fullName, kelas, subject, examType) {
+                const targetName = normalizeName(fullName);
+                const targetClass = String(kelas || '').trim().toUpperCase();
+                const targetSubject = String(subject || '').trim();
+                const targetExam = String(examType || 'UH').trim().toUpperCase();
+
+                return studentsData.find(st => {
+                    const stExam = (st.examType || 'UH').toUpperCase();
+                    return normalizeName(st.name) === targetName &&
+                        String(st.kelas || '').toUpperCase() === targetClass &&
+                        String(st.subject || '') === targetSubject &&
+                        stExam === targetExam;
+                }) || null;
+            }
+
+            function renderStudentPortal() {
+                const loginCard = document.getElementById('studentLoginCard');
+                const resultCard = document.getElementById('studentResultCard');
+                const bodyEl = document.getElementById('studentResultBody');
+
+                if (!loggedInStudentSession) {
+                    loginCard.classList.remove('hidden');
+                    resultCard.classList.add('hidden');
+                    return;
+                }
+
+                loginCard.classList.add('hidden');
+                resultCard.classList.remove('hidden');
+
+                const { name, kelas, subject, examType } = loggedInStudentSession;
+                const record = findMatchingStudentRecord(name, kelas, subject, examType);
+
+                document.getElementById('resStudentClassBadge').textContent = `Kelas ${kelas}`;
+                document.getElementById('resStudentName').textContent = record ? record.name : name.toUpperCase();
+                document.getElementById('resStudentExamTitle').textContent = `${subject} • ${EXAM_TYPES[examType] || examType}`;
+
+                const switchSub = document.getElementById('sessionSwitchSubject');
+                const switchExam = document.getElementById('sessionSwitchExamType');
+                if (switchSub) switchSub.value = subject;
+                if (switchExam) switchExam.value = examType;
+
+                if (!record) {
+                    bodyEl.innerHTML = `
+                        <div class="py-10 px-4 text-center max-w-md mx-auto space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-800">Nilai Belum Tersedia untuk Pilihan Ini</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                                Data nilai untuk <strong>${escapeHtml(name)}</strong> (Kelas <strong>${escapeHtml(kelas)}</strong>) pada mata pelajaran <strong>${escapeHtml(subject)}</strong> ujian <strong>${escapeHtml(examType)}</strong> belum diinput oleh guru. Silakan pilih mata pelajaran atau jenis ujian lain di atas.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const ev = evaluateStudent(record, appConfig);
+                const wUraian = Number(appConfig.uraian.weight) || 2;
+                const uraianItems = Array.isArray(record.uraianItems) ? record.uraianItems : createEmptyUraianItems(null);
+
+                const objectiveBreakdownHtml = record.isImportedSummary
+                    ? `
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs sm:text-sm">
+                            <span class="font-semibold text-slate-700">Total Soal Objektif (PG, PG Kompleks, Benar-Salah)</span>
+                            <span class="font-bold text-indigo-700">${formatPoinComma(ev.totalObjPoints)} / ${formatPoinComma(ev.maxObjPoints)} Poin (${ev.pg.fullCorrect}/${ev.pg.count} Benar)</span>
+                        </div>
+                    `
+                    : `
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-semibold text-slate-500">PG Sederhana</div>
+                                <div class="text-base font-bold text-slate-800 mt-1">${formatPoinComma(ev.pg.points)} / ${formatPoinComma(ev.pg.max)} <span class="text-xs font-normal text-slate-500">poin</span></div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${ev.pg.fullCorrect} dari ${ev.pg.count} soal benar</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-semibold text-slate-500">PG Kompleks</div>
+                                <div class="text-base font-bold text-slate-800 mt-1">${formatPoinComma(ev.pgk.points)} / ${formatPoinComma(ev.pgk.max)} <span class="text-xs font-normal text-slate-500">poin</span></div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${ev.pgk.fullCorrect} soal benar penuh</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-semibold text-slate-500">Benar-Salah</div>
+                                <div class="text-base font-bold text-slate-800 mt-1">${formatPoinComma(ev.bs.points)} / ${formatPoinComma(ev.bs.max)} <span class="text-xs font-normal text-slate-500">poin</span></div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${ev.bs.fullCorrect} soal benar penuh</div>
+                            </div>
+                        </div>
+                    `;
+
+                const uraianCardsHtml = uraianItems.map(item => `
+                    <div class="p-3 rounded-2xl border ${item.graded ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/40'} text-center">
+                        <div class="text-[11px] font-bold text-slate-500">No. ${item.no}</div>
+                        <div class="text-sm font-extrabold ${item.graded ? 'text-slate-900' : 'text-amber-700'} mt-1">
+                            ${item.graded ? `${formatPoinComma(item.score)} / ${formatPoinComma(wUraian)}` : 'Belum'}
+                        </div>
+                        <div class="text-[10px] font-semibold mt-0.5 ${item.graded ? 'text-emerald-700' : 'text-amber-600'}">
+                            ${item.graded ? 'Dinilai' : 'Menunggu'}
+                        </div>
+                    </div>
+                `).join('');
+
+                bodyEl.innerHTML = `
+                    <div class="space-y-6">
+                        <!-- Highlight Nilai Utama & Status KKM -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2 p-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-indigo-100">
+                                        ${ev.isTemporary ? 'Nilai Sementara Ujian' : 'Nilai Akhir Ujian'}
+                                    </div>
+                                    <div class="flex items-baseline gap-2.5 mt-1">
+                                        <span class="text-4xl sm:text-5xl font-extrabold tracking-tight">${formatNilai(ev.finalScore)}</span>
+                                        ${ev.isTemporary
+                                            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white">(sementara)</span>`
+                                            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-400/25 text-emerald-100 border border-emerald-300/30">Nilai Final</span>`
+                                        }
+                                    </div>
+                                    <p class="text-xs text-indigo-100 mt-2">
+                                        ${ev.isTemporary
+                                            ? `Menunggu koreksi soal uraian (${ev.uraian.gradedCount} dari 5 nomor uraian telah dinilai).`
+                                            : `Seluruh komponen soal objektif dan 5 soal uraian telah selesai dinilai.`
+                                        }
+                                    </p>
+                                </div>
+
+                                <div class="shrink-0 sm:text-right">
+                                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${
+                                        ev.passedKKM
+                                            ? 'bg-emerald-500 text-white shadow-xs'
+                                            : 'bg-amber-400 text-slate-900 shadow-xs'
+                                    }">
+                                        ${ev.passedKKM ? `Tuntas KKM (≥ ${appConfig.kkm})` : `Belum Tuntas (KKM ${appConfig.kkm})`}
+                                    </span>
+                                    <div class="text-xs text-indigo-100 mt-2">
+                                        Durasi: <strong>${escapeHtml(record.duration || '30 mnt')}</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ringkasan Poin & Benar -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-center space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-slate-500">Total Poin</span>
+                                    <span class="text-sm font-extrabold text-slate-900">${formatPoinComma(ev.totalPoints)} / ${formatPoinComma(ev.activeMaxPoints)}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-slate-500">Soal Benar</span>
+                                    <span class="text-sm font-extrabold text-slate-900">${ev.totalFullCorrect} / ${ev.activeQuestions}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-slate-500">Status Pengerjaan</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Tuntas</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-slate-500">Catatan Pelanggaran</span>
+                                    <span class="text-xs font-bold ${Number(record.violations) > 0 ? 'text-rose-600' : 'text-slate-600'}">
+                                        ${Number(record.violations) > 0 ? `${record.violations}× terdeteksi` : 'Tidak ada (0)'}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rincian Perolehan Soal Objektif -->
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Rincian Perolehan Soal Objektif</h4>
+                            ${objectiveBreakdownHtml}
+                        </div>
+
+                        <!-- Rincian Koreksi Soal Uraian (No. 46 - 50) -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Status Penilaian Soal Uraian (No. 46–50)</h4>
+                                <span class="text-xs font-bold text-indigo-600">
+                                    Total Poin Uraian: ${formatPoinComma(ev.uraian.points)} / ${formatPoinComma(ev.uraian.max)}
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                                ${uraianCardsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function completeStudentLoginAttempt(fullName, kelas, subject, examType) {
+                const errBox = document.getElementById('studentLoginErrorBox');
+                const errText = document.getElementById('studentLoginErrorText');
+
+                const matched = findMatchingStudentRecord(fullName, kelas, subject, examType);
+                if (!matched) {
+                    const samePersonOtherRecords = studentsData.filter(st =>
+                        normalizeName(st.name) === normalizeName(fullName) &&
+                        String(st.kelas || '').toUpperCase() === String(kelas || '').toUpperCase()
+                    );
+
+                    if (samePersonOtherRecords.length > 0) {
+                        const availableExams = samePersonOtherRecords
+                            .map(r => `${r.subject} (${r.examType || 'UH'})`)
+                            .join(', ');
+                        errText.innerHTML = `Data nilai <strong>${escapeHtml(fullName)}</strong> (${escapeHtml(kelas)}) belum tersedia untuk <strong>${escapeHtml(subject)} — ${escapeHtml(examType)}</strong>. Nilai yang tersedia: <strong>${escapeHtml(availableExams)}</strong>.`;
+                    } else {
+                        errText.innerHTML = `Data nilai untuk <strong>${escapeHtml(fullName)}</strong> di kelas <strong>${escapeHtml(kelas)}</strong> (${escapeHtml(subject)} — ${escapeHtml(examType)}) tidak ditemukan. Pastikan penulisan nama lengkap dan pilihan kelas sudah sesuai.`;
+                    }
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                errBox.classList.add('hidden');
+                loggedInStudentSession = {
+                    name: matched.name,
+                    kelas: matched.kelas,
+                    subject: matched.subject,
+                    examType: matched.examType || 'UH'
+                };
+                renderStudentPortal();
+                showToast(`Selamat datang, ${matched.name}!`);
+            }
+
+            document.getElementById('studentLoginForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const fullName = (document.getElementById('loginStudentName').value || '').trim();
+                const kelas = (document.getElementById('loginStudentClass').value || '').trim();
+                const subject = (document.getElementById('loginStudentSubject').value || '').trim();
+                const examType = (document.getElementById('loginStudentExamType').value || 'UH').trim();
+
+                const errBox = document.getElementById('studentLoginErrorBox');
+                const errText = document.getElementById('studentLoginErrorText');
+
+                if (!fullName || !kelas || !subject || !examType) {
+                    errText.textContent = 'Harap lengkapi Nama Lengkap, Kelas, Mata Pelajaran, dan Jenis Ujian.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                if (isInitialCloudSyncPending) {
+                    errBox.classList.add('hidden');
+                    pendingStudentLoginCredentials = { name: fullName, kelas, subject, examType };
+                    showToast('Menunggu sinkronisasi data online selesai...');
+                    return;
+                }
+
+                completeStudentLoginAttempt(fullName, kelas, subject, examType);
+            });
+
+            document.getElementById('sessionSwitchSubject').addEventListener('change', function () {
+                if (!loggedInStudentSession) return;
+                loggedInStudentSession.subject = this.value;
+                renderStudentPortal();
+            });
+
+            document.getElementById('sessionSwitchExamType').addEventListener('change', function () {
+                if (!loggedInStudentSession) return;
+                loggedInStudentSession.examType = this.value;
+                renderStudentPortal();
+            });
+
+            document.getElementById('btnLogoutStudent').addEventListener('click', function () {
+                loggedInStudentSession = null;
+                document.getElementById('loginStudentName').value = '';
+                document.getElementById('studentLoginErrorBox').classList.add('hidden');
+                renderStudentPortal();
+                showToast('Anda telah keluar dari sesi siswa.');
+            });
+
+            document.getElementById('btnPrintStudentScore').addEventListener('click', function () {
+                window.print();
+            });
+
+            // =========================================================================
+            // RENDER TABEL & KPI DASHBOARD GURU
+            // =========================================================================
             function renderCompositionAndKPI(subjectEvaluations) {
                 const wPG = Number(appConfig.pg.weight) || 2;
                 const wPGK = Number(appConfig.pgk.weight) || 2;
@@ -2230,7 +2349,7 @@
                 const grandMax = round2(maxPG + maxPGK + maxBS + maxUraian);
 
                 document.getElementById('activeSubjectLabel').textContent = activeSubject;
-                document.getElementById('activeExamBadge').textContent = EXAM_TYPES[activeExamType] || activeExamType;
+                document.getElementById('activeExamBadge').textContent = activeExamType;
                 document.getElementById('badgeTotalComposition').textContent = `Total: 50 Nomor • ${formatPoinComma(grandMax)} Poin`;
 
                 document.getElementById('compositionGrid').innerHTML = `
@@ -2292,7 +2411,6 @@
             }
 
             function renderTable() {
-                if (!isTeacherAuthenticated) return;
                 populateDropdowns();
 
                 const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
@@ -2302,7 +2420,6 @@
                 const subjectStudents = studentsData.filter(s =>
                     s.subject === activeSubject && (s.examType || 'UH') === activeExamType
                 );
-
                 const subjectEvaluations = subjectStudents.map(s => ({
                     student: s,
                     eval: evaluateStudent(s, appConfig)
@@ -2397,9 +2514,9 @@
 
             document.getElementById('btnOpenAddStudent').addEventListener('click', function () {
                 document.getElementById('addStudentForm').reset();
+                document.getElementById('addStudentModalSubtitle').textContent = `Target: ${activeSubject} • ${EXAM_TYPES[activeExamType] || activeExamType}`;
                 document.getElementById('inpStudentDuration').value = '30 mnt';
                 document.getElementById('inpStudentViolations').value = '0';
-                document.getElementById('addStudentModalSubtitle').textContent = `Mapel: ${activeSubject} • Jenis Ujian: ${EXAM_TYPES[activeExamType]}`;
                 document.getElementById('addStudentModal').classList.remove('hidden');
             });
 
@@ -2426,7 +2543,7 @@
                 const uraianInputs = Array.from(document.querySelectorAll('.inp-uraian-new'));
                 const uraianScores = uraianInputs.map(inp => inp.value === '' ? null : Number(inp.value));
 
-                const newStudentObj = {
+                const newRecord = {
                     id: 'STD-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
                     subject: activeSubject,
                     examType: activeExamType,
@@ -2446,12 +2563,11 @@
                     uraianItems: createEmptyUraianItems(uraianScores)
                 };
 
-                studentsData.push(newStudentObj);
-                saveAllState();
-                saveStudentToCloud(newStudentObj);
+                studentsData.push(newRecord);
+                syncStudentToCloud(newRecord);
                 renderTable();
                 closeAddStudentModal();
-                showToast(`Data siswa "${name}" (${activeExamType}) tersimpan & dipublikasikan online.`);
+                showToast(`Data siswa "${name}" (${activeExamType}) berhasil disimpan.`);
             });
 
             // =========================================================================
@@ -2837,7 +2953,7 @@
 
                 const newlyAdded = [];
                 rowsList.forEach((row, idx) => {
-                    const stObj = {
+                    const rec = {
                         id: 'STD-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
                         subject: activeSubject,
                         examType: activeExamType,
@@ -2859,14 +2975,13 @@
                         bsFullCorrect: 0,
                         uraianItems: createEmptyUraianItems(null)
                     };
-                    studentsData.push(stObj);
-                    newlyAdded.push(stObj);
+                    studentsData.push(rec);
+                    newlyAdded.push(rec);
                 });
 
-                saveAllState();
-                saveBatchStudentsToCloud(newlyAdded);
+                syncMultipleStudentsToCloud(newlyAdded);
                 renderTable();
-                showToast(`${rowsList.length} data siswa (${sourceLabel}) dipublikasikan online ke ${activeSubject} (${activeExamType}).`);
+                showToast(`${rowsList.length} data siswa (${sourceLabel}) berhasil dimasukkan ke ${activeSubject} (${activeExamType}).`);
             }
 
             function refreshPastePreview() {
@@ -3031,7 +3146,6 @@
             // MODAL DETAIL SISWA & KOREKSI URAIAN
             // =========================================================================
             window.openStudentModal = function (studentId, defaultTab = 'tabEssay') {
-                if (!isTeacherAuthenticated) return;
                 activeStudentId = studentId;
                 activeModalTab = defaultTab;
                 renderStudentModalContent();
@@ -3062,11 +3176,10 @@
 
                 const ev = evaluateStudent(student, appConfig);
                 const wUraian = Number(appConfig.uraian.weight) || 2;
-                const examLabel = student.examType || 'UH';
 
                 document.getElementById('modalStudentName').textContent = student.name;
                 document.getElementById('modalStudentClass').textContent = student.kelas;
-                document.getElementById('modalStudentMeta').textContent = `Mapel: ${student.subject} • Ujian: ${examLabel} • Durasi: ${student.duration} • Pelanggaran: ${student.violations}x`;
+                document.getElementById('modalStudentMeta').textContent = `Mapel: ${student.subject} • Ujian: ${student.examType || 'UH'} • Durasi: ${student.duration} • Pelanggaran: ${student.violations}x`;
 
                 document.getElementById('modalStudentStatusBadge').innerHTML = ev.isTemporary
                     ? `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-200">Nilai Sementara (${ev.uraian.gradedCount}/5 Uraian)</span>`
@@ -3125,7 +3238,7 @@
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-800 text-white">No. ${item.no}</span>
-                                    <span class="text-sm font-bold text-slate-800">${item.label}</span>
+                                    <span class="text-sm font-bold text-slate-800">${escapeHtml(item.label)}</span>
                                     ${item.graded
                                         ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Dinilai: ${formatPoinComma(item.score)}/${formatPoinComma(wUraian)}</span>`
                                         : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800">Belum Dinilai</span>`
@@ -3246,11 +3359,10 @@
                     student.uraianItems[i].graded = true;
                 }
 
-                saveAllState();
-                saveStudentToCloud(student);
+                syncStudentToCloud(student);
                 renderTable();
                 renderStudentModalContent();
-                showToast(`Total poin uraian (${formatPoinComma(targetTotal)}/${formatPoinComma(maxUraianTotal)}) diperbarui online.`);
+                showToast(`Total poin uraian (${formatPoinComma(targetTotal)}/${formatPoinComma(maxUraianTotal)}) diterapkan.`);
             };
 
             window.setEssayScore = function (studentId, essayIdx, rawValue) {
@@ -3268,8 +3380,7 @@
                     student.uraianItems[essayIdx].graded = true;
                 }
 
-                saveAllState();
-                saveStudentToCloud(student);
+                syncStudentToCloud(student);
                 renderTable();
                 renderStudentModalContent();
             };
@@ -3292,11 +3403,10 @@
                 student.bsPoints = Math.max(0, Number(document.getElementById('editObjBsPts').value) || 0);
                 student.bsFullCorrect = Math.min(5, Math.max(0, Number(document.getElementById('editObjBsFull').value) || 0));
 
-                saveAllState();
-                saveStudentToCloud(student);
+                syncStudentToCloud(student);
                 renderTable();
                 renderStudentModalContent();
-                showToast('Rincian skor objektif diperbarui online.');
+                showToast('Rincian skor objektif berhasil diperbarui.');
             };
 
             document.getElementById('btnAutoFullEssay').addEventListener('click', function () {
@@ -3307,8 +3417,7 @@
                     item.score = wUraian;
                     item.graded = true;
                 });
-                saveAllState();
-                saveStudentToCloud(student);
+                syncStudentToCloud(student);
                 renderTable();
                 renderStudentModalContent();
                 showToast('Seluruh soal uraian diberi skor maksimal.');
@@ -3348,11 +3457,10 @@
                     subjectsList.push(newSub);
                 }
                 activeSubject = newSub;
-                saveAllState();
-                saveSettingsToCloud();
+                syncMetaConfigToCloud();
                 renderTable();
                 document.getElementById('addSubjectModal').classList.add('hidden');
-                showToast(`Mata pelajaran "${newSub}" aktif & disinkronkan.`);
+                showToast(`Mata pelajaran "${newSub}" aktif.`);
             });
 
             function openSettingsModal() {
@@ -3383,20 +3491,136 @@
                 appConfig.pgk.penaltyFactor = Number(document.getElementById('cfgPgkPenaltyFactor').value) || 1;
                 appConfig.kkm = Math.min(100, Math.max(0, Number(document.getElementById('cfgKKM').value) || 75));
 
-                saveAllState();
-                saveSettingsToCloud();
+                syncMetaConfigToCloud();
                 renderTable();
                 closeSettingsModal();
-                showToast('Bobot penilaian berhasil diperbarui online.');
+                showToast('Bobot penilaian berhasil diperbarui & disinkronkan.');
             });
 
             document.getElementById('btnResetDefaultConfig').addEventListener('click', function () {
                 appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-                saveAllState();
-                saveSettingsToCloud();
+                syncMetaConfigToCloud();
                 openSettingsModal();
                 renderTable();
                 showToast('Bobot dikembalikan ke standar (2 poin/soal).');
+            });
+
+            // =========================================================================
+            // MODAL ONLINE CLOUD & DEPLOY PORTAL SISWA VIA VERCEL
+            // =========================================================================
+            function buildShareableUrls() {
+                const baseUrl = window.location.origin && window.location.origin !== 'null'
+                    ? `${window.location.origin}${window.location.pathname}`
+                    : 'https://nama-proyek-ujian.vercel.app/';
+
+                const studentUrlObj = new URL(baseUrl);
+                studentUrlObj.searchParams.set('mode', 'siswa');
+
+                const teacherUrlObj = new URL(baseUrl);
+
+                if (activeRuntimeFirebaseConfig && activeRuntimeFirebaseConfig.apiKey) {
+                    const encodedFb = encodeBase64Utf8(JSON.stringify(activeRuntimeFirebaseConfig));
+                    studentUrlObj.searchParams.set('appid', activeAppId);
+                    studentUrlObj.searchParams.set('fb', encodedFb);
+                    teacherUrlObj.searchParams.set('appid', activeAppId);
+                    teacherUrlObj.searchParams.set('fb', encodedFb);
+                }
+
+                return {
+                    studentUrl: studentUrlObj.toString(),
+                    teacherUrl: teacherUrlObj.toString()
+                };
+            }
+
+            function refreshShareLinks() {
+                const urls = buildShareableUrls();
+                const stuInput = document.getElementById('shareStudentUrlInput');
+                const tchInput = document.getElementById('shareTeacherUrlInput');
+                if (stuInput) stuInput.value = urls.studentUrl;
+                if (tchInput) tchInput.value = urls.teacherUrl;
+            }
+
+            function openShareVercelModal() {
+                refreshShareLinks();
+                updateCloudStatusUI(isCloudConnected ? 'connected' : 'offline');
+                if (activeCustomFirebaseConfig) {
+                    document.getElementById('inpCustomFirebaseConfig').value = JSON.stringify(activeCustomFirebaseConfig, null, 2);
+                }
+                document.getElementById('shareVercelModal').classList.remove('hidden');
+            }
+
+            function closeShareVercelModal() {
+                document.getElementById('shareVercelModal').classList.add('hidden');
+            }
+
+            document.getElementById('btnOpenShareVercelModal').addEventListener('click', openShareVercelModal);
+            document.getElementById('btnCloseShareVercelModal').addEventListener('click', closeShareVercelModal);
+            document.getElementById('btnCloseShareVercelFooter').addEventListener('click', closeShareVercelModal);
+
+            document.getElementById('btnCopyStudentUrl').addEventListener('click', function () {
+                const val = document.getElementById('shareStudentUrlInput').value;
+                if (copyTextToClipboard(val)) {
+                    showToast('Tautan Portal Siswa berhasil disalin ke clipboard.');
+                } else {
+                    showToast('Silakan salin tautan dari kotak teks di atas.', 'warning');
+                }
+            });
+
+            document.getElementById('btnCopyTeacherUrl').addEventListener('click', function () {
+                const val = document.getElementById('shareTeacherUrlInput').value;
+                if (copyTextToClipboard(val)) {
+                    showToast('Tautan Dashboard Guru berhasil disalin ke clipboard.');
+                } else {
+                    showToast('Silakan salin tautan dari kotak teks di atas.', 'warning');
+                }
+            });
+
+            document.getElementById('btnConnectCustomFirebase').addEventListener('click', function () {
+                const rawJson = (document.getElementById('inpCustomFirebaseConfig').value || '').trim();
+                if (!rawJson) {
+                    showToast('Tempel JSON firebaseConfig terlebih dahulu.', 'error');
+                    return;
+                }
+                try {
+                    const parsed = JSON.parse(rawJson);
+                    if (!parsed.apiKey || !parsed.projectId) {
+                        showToast('JSON harus memiliki minimal apiKey dan projectId.', 'error');
+                        return;
+                    }
+                    activeCustomFirebaseConfig = parsed;
+                    localStorage.setItem(CUSTOM_FB_STORAGE_KEY, JSON.stringify(parsed));
+                    initCloudSync(parsed);
+                    showToast('Menghubungkan ke proyek Firebase pribadi...');
+                } catch (e) {
+                    showToast('Format JSON firebaseConfig tidak valid.', 'error');
+                }
+            });
+
+            document.getElementById('btnDownloadVercelHtml').addEventListener('click', function () {
+                // Tutup sementara modal agar hasil export HTML bersih dalam keadaan tertutup
+                const shareModal = document.getElementById('shareVercelModal');
+                shareModal.classList.add('hidden');
+
+                let htmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+                // Tanamkan konfigurasi database cloud aktif ke dalam file index.html siap upload Vercel
+                if (activeRuntimeFirebaseConfig && activeRuntimeFirebaseConfig.apiKey) {
+                    const embeddedScript = `\n    <script>\n        window.__EMBEDDED_APP_ID__ = ${JSON.stringify(activeAppId)};\n        window.__EMBEDDED_FIREBASE_CONFIG__ = ${JSON.stringify(activeRuntimeFirebaseConfig)};\n    <\/script>\n</head>`;
+                    htmlSnapshot = htmlSnapshot.replace('</head>', embeddedScript);
+                }
+
+                const blob = new Blob([htmlSnapshot], { type: 'text/html;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'index.html';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+
+                shareModal.classList.remove('hidden');
+                showToast('File index.html siap upload Vercel berhasil diunduh!');
             });
 
             // =========================================================================
@@ -3435,8 +3659,7 @@
                         student.uraianItems = createEmptyUraianItems(null);
                         student.violations = 0;
                         student.duration = '0 mnt';
-                        saveAllState();
-                        saveStudentToCloud(student);
+                        syncStudentToCloud(student);
                         renderTable();
                         showToast(`Hasil ujian ${student.name} berhasil direset.`, 'warning');
                     }
@@ -3446,16 +3669,16 @@
             document.getElementById('btnClearAllData').addEventListener('click', function () {
                 openConfirmModal(
                     `Bersihkan Data ${activeSubject} (${activeExamType})`,
-                    `Seluruh daftar siswa dan hasil nilai pada mata pelajaran ${activeSubject} ujian ${activeExamType} akan dihapus dari penyimpanan online. Lanjutkan?`,
+                    `Seluruh daftar siswa dan hasil nilai pada mata pelajaran ${activeSubject} (${activeExamType}) akan dihapus hingga kosong bersih. Lanjutkan?`,
                     function () {
-                        const idsToDelete = studentsData
+                        const idsToRemove = studentsData
                             .filter(s => s.subject === activeSubject && (s.examType || 'UH') === activeExamType)
                             .map(s => s.id);
+
                         studentsData = studentsData.filter(s =>
                             !(s.subject === activeSubject && (s.examType || 'UH') === activeExamType)
                         );
-                        saveAllState();
-                        deleteBatchStudentsFromCloud(idsToDelete);
+                        deleteStudentIdsFromCloud(idsToRemove);
                         renderTable();
                         showToast(`Data ${activeSubject} (${activeExamType}) berhasil dibersihkan.`, 'warning');
                     }
@@ -3528,7 +3751,7 @@
                     return;
                 }
 
-                const safeSubjectName = activeSubject.replace(/[^a-zA-Z0-9_-]+/g, '_');
+                const safeSubjectName = `${activeSubject}_${activeExamType}`.replace(/[^a-zA-Z0-9_-]+/g, '_');
 
                 if (typeof window.XLSX !== 'undefined') {
                     const wb = window.XLSX.utils.book_new();
@@ -3566,7 +3789,7 @@
                         }
                     });
 
-                    window.XLSX.writeFile(wb, `Rekap_Nilai_${safeSubjectName}_${activeExamType}.xlsx`);
+                    window.XLSX.writeFile(wb, `Rekap_Nilai_${safeSubjectName}.xlsx`);
                     showToast(`File Excel (.xlsx) untuk ${activeSubject} (${activeExamType}) berhasil diunduh.`);
                 } else {
                     const aoa = buildExcelRowsForStudents(subjectStudents);
@@ -3596,7 +3819,7 @@
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement('a');
                     link.href = url;
-                    link.download = `Rekap_Nilai_${safeSubjectName}_${activeExamType}.xls`;
+                    link.download = `Rekap_Nilai_${safeSubjectName}.xls`;
                     document.body.appendChild(link);
                     link.click();
                     link.remove();
@@ -3622,6 +3845,7 @@
             });
 
             // Inisialisasi Cloud Database & Mode Tampilan Awal (?mode=siswa untuk siswa)
+            loadLocalBackupState();
             initCloudSync();
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('mode') === 'siswa') {
